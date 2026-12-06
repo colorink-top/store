@@ -25,12 +25,6 @@
       "name": "onenote",
       "displayName": "Microsoft OneNote",
       "url": "onenote/index.html"
-    },
-    "kindle": {
-      "name": "kindle",
-      "displayName": "Amazon Kindle",
-      "logo": "kindle/logo.svg",
-      "url": "kindle/index.html"
     }
   }
 }

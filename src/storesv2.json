@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "stores": {
+    "dropbox": {
+      "name": "dropbox",
+      "displayName": "Dropbox",
+      "url": "dropbox/index.html"
+    },
+    "box": {
+      "name": "box",
+      "displayName": "Box",
+      "url": "box/index.html"
+    },
+    "gdrive": {
+      "name": "gdrive",
+      "displayName": "Google Drive",
+      "url": "gdrive/index.html"
+    },
+    "onedrive": {
+      "name": "onedrive",
+      "displayName": "Microsoft OneDrive",
+      "url": "onedrive/index.html"
+    },
+    "onenote": {
+      "name": "onenote",
+      "displayName": "Microsoft OneNote",
+      "url": "onenote/index.html"
+    },
+    "kindle": {
+      "name": "kindle",
+      "displayName": "Amazon Kindle",
+      "logo": "kindle/logo.svg",
+      "url": "kindle/index.html"
+    }
+  }
+}
