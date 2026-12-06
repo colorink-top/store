@@ -152,7 +152,9 @@ export class BaseStore {
     const results = []
     for (let file of files) {
       const uploadResult = await this.uploadFile(file, opts)
-      results.push(uploadResult)
+      if (uploadResult) {
+        results.push(uploadResult)
+      }
     }
     return results
   }
