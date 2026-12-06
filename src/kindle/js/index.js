@@ -51,6 +51,16 @@ const initSetting = (callback) => {
   }
 
   const targetEmailInput = containerEl.querySelector('input[name="targetEmail"]');
+
+  const tokenInfoStr = localStorage.getItem(STORAGEKEY) || ''
+  try {
+
+    const _tokenInfo = JSON.parse(tokenInfoStr)
+    if (_tokenInfo.accessToken) {
+      targetEmailInput.value = _tokenInfo.accessToken;
+    }
+  } catch(e){}
+
   const targetEmailField = targetEmailInput.parentElement;
   const formEl = containerEl.querySelector('.ui.form');
 
@@ -92,6 +102,7 @@ const initSetting = (callback) => {
     if (validateTargetEmail(true)){
       const targetEmail = targetEmailInput.value.trim();
       console.log('email:::', targetEmail)
+      containerEl.style.display = 'none'
       callback(null, targetEmail)
     }
   }
@@ -120,11 +131,13 @@ const authFn = async ()=>{
   hideDimmer();
   return new Promise((resolve, reject)=>{
     initSetting((err, targetEmail)=>{
+      showDimmer();
       if (targetEmail) {
         const tokenInfo = {
           accessToken: targetEmail
         }
         localStorage.setItem(STORAGEKEY, JSON.stringify(tokenInfo))
+        targetKindleEmail = targetEmail
         resolve(tokenInfo)
       } else {
         // 关闭窗口？
