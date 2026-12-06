@@ -1,5 +1,6 @@
 import { showDimmer, hideDimmer } from '../../base/js/utils.js'
 import { BaseStore } from '../../base/js/base.js'
+import { checkTokenFn, sendEmailFn } from './email.js'
 
 const STORAGEKEY = 'kindleTokenInfo'
 
@@ -13,6 +14,7 @@ let targetKindleEmail = ''
 
 const initSetting = (callback) => {
   const containerEl = document.querySelector('.edit-container');
+  containerEl.style.display = ''
 
   const sourceEmailInput = containerEl.querySelector('input[name="sourceEmail"]');
   const copyBtn = containerEl.querySelector('.copy-source-email-btn');
@@ -134,18 +136,38 @@ const authFn = async ()=>{
   })
 }
 
-const uploadFileFn = async (file) => {
+const uploadFileFn = async (file, opts) => {
   //const UPLOAD_FILE_SIZE_LIMIT = 150 * 1024 * 1024;
   const UPLOAD_FILE_SIZE_LIMIT = 50 * 1024 * 1024;
   return new Promise((resolve, reject)=>{
+    if (!opts.authInfo) {
+      resolve();
+    }
     if (file.size < UPLOAD_FILE_SIZE_LIMIT) {
-      //dbx.auth.setAccessToken('xxxx')
       // File is smaller than 150 MB - use filesUpload API
       // 发送邮件的逻辑， 可以考虑嵌入 iframe 来发送邮件
+      //TODO
       console.log('send to kindle', file)
+      grecaptcha.ready(async function() {
+        try {
+          const token = await grecaptcha.execute('6LcAVmgnAAAAANvkhYwg82txgCGB5x9OVum2Q4p7', {action: 'submit'});
+          const checkTokenResult = await checkTokenFn(token);
+          if (checkTokenResult.success) {
+            const resJson = await sendEmailFn(targetKindleEmail, file, token);
+            if (resJson.success) {
+              resolve({})
+            } else {
+              reject('error:' + resJson.msg)
+            }
+          } else {
+            reject(checkTokenResult.msg || 'reCaptcha error')
+          }
+        } catch (e){
+          reject('error:' + e)
+        }
+      })
     } else {
       reject('filesize too large')
-      console.error('filesize too large');
     }
   })
 };
@@ -158,14 +180,12 @@ class KindleStore extends BaseStore {
   async auth(){
     return await authFn()
   }
-  async uploadFile(file){
-    const result = await uploadFileFn(file)
-    const url = ``
+  async uploadFile(file, opts){
+    const result = await uploadFileFn(file, opts)
+    if (!result) return
     return {
       pdfInfo: file._pdfInfo,
-      msg: `Send to your kindle success.`,
-      fileId: result.id,
-      url
+      msg: `Send to your kindle success.`
     }
   }
 }
