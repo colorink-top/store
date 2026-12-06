@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title></title>
+  <link rel="stylesheet" href="../base/css/base.css">
+  <link rel="stylesheet" href="../base/css/semantic.css">
+  <link rel="stylesheet" href="../base/css/bootstrap-icons.css">
+  <link rel="stylesheet" href="./css/index.css">
+</head>
+<body>
+  <div class="upload-container" style="display: none;">
+    <input type="file" class="file-input">
+    <button class="submit-file-btn">submit</button>
+    <div id="results"></div>
+  </div>
+  <div class="edit-container ui modal">
+    <div class="header">
+      <h1>Send to Kindle</h1>
+    </div>
+    <div class="content ui form">
+      <ol>
+        <li>Open your Amazon settings and scroll to Personal Document Settings at the bottom. Add this address to the Approved Personal Document E-mail List:
+          <div class="ui action fluid input">
+            <input name="sourceEmail" type="text" readonly value="kindle@mail.colorink.top"/>
+            <button class="copy-source-email-btn ui button">Copy address</button>
+          </div>
+          <div>
+            <a href="https://www.amazon.com/hz/mycd/preferences/myx#/home/settings/payment" target="_blank">Open Amazon settings</a>
+          </div>
+        </li>
+        <li>
+          <div>Enter your Kindle’s email address. It’s on the same Amazon page and ends in @kindle.com.</div>
+        <div class="ui fluid icon input field">
+            <input type="text" name="targetEmail">
+            <i class="bi bi-envelope-at icon"></i>
+          </div>
+          <div class="error-message" id="targetEmailError"></div>
+        </li>
+      </ol>
+      <div>
+        Your Kindle address stays on this device. Just One Page PDF uses it only to send your pages and doesn’t keep it.
+      </div>
+      <div class="ui error message">
+        Please enter a valid email address (e.g., name@kindle.com)
+      </div>
+    </div>
+    <div class="footer">
+      <div class="footer-btns">
+        <button class="ui cancel button cancel-btn">Cancel</button>
+        <button class="ui positive button save-btn">Save</button>
+      </div>
+    </div>
+  </div>
+  <script src="../base/js/libs/underscore.js"></script>
+  <script src="./js/index.js" type="module"></script>
+</body>
+</html>

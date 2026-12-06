@@ -1,0 +1,25 @@
+.edit-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.edit-container .content{
+  flex: 1;
+}
+
+.footer-btns {
+  text-align: right;
+}
+
+.error-message {
+  color: #9f3a38;
+  font-size: 0.85em;
+  margin-top: 0.3em;
+  display: none;
+}
+.error-message.visible {
+  display: block;
+}
