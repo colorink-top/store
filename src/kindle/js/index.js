@@ -30,7 +30,7 @@ const initSetting = (callback) => {
       try {
         await navigator.clipboard.writeText(textToCopy);
         const originalText = copyBtn.textContent;
-        copyBtn.textContent = 'copied';
+        copyBtn.textContent = 'Copied';
         setTimeout(() => {
           copyBtn.textContent = originalText;
         }, 1500);
@@ -38,7 +38,7 @@ const initSetting = (callback) => {
         sourceEmailInput.select();
         document.execCommand('copy');
         const originalText = copyBtn.textContent;
-        copyBtn.textContent = 'copied';
+        copyBtn.textContent = 'Copied';
         setTimeout(() => {
           copyBtn.textContent = originalText;
         }, 1500);
