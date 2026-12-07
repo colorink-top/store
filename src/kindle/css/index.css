@@ -10,6 +10,14 @@
   flex: 1;
 }
 
+input[name=sourceEmail]{
+  background: var(--lighterBackground)!important;
+}
+
+.ui.input{
+  margin: 10px 0!important;
+}
+
 .footer-btns {
   text-align: center;
 }

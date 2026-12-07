@@ -31,20 +31,16 @@ const initSetting = (callback) => {
         await navigator.clipboard.writeText(textToCopy);
         const originalText = copyBtn.textContent;
         copyBtn.textContent = 'copied';
-        copyBtn.classList.add('positive');
         setTimeout(() => {
           copyBtn.textContent = originalText;
-          copyBtn.classList.remove('positive');
         }, 1500);
       } catch (err) {
         sourceEmailInput.select();
         document.execCommand('copy');
         const originalText = copyBtn.textContent;
         copyBtn.textContent = 'copied';
-        copyBtn.classList.add('positive');
         setTimeout(() => {
           copyBtn.textContent = originalText;
-          copyBtn.classList.remove('positive');
         }, 1500);
       }
     });
