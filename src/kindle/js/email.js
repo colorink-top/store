@@ -80,7 +80,8 @@ export const sendEmailFn = async (mailTo, file, ctoken)=> {
   const emailData = {
     //to: 'suziwen1@gmail.com',
     to: mailTo,
-    subject: pdfInfo.meta.title,
+    //subject: pdfInfo.meta.title,
+    subject: '', // https://www.amazon.com/sendtokindle/email
     html,
     captchaToken: ctoken,
     token: mailInfo.token,
